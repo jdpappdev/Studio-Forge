@@ -17,6 +17,17 @@ Create a design that belongs to this product and its audience. This skill synthe
 4. Name the obvious defaults for this type of page. Keep them only when they fit the brief; reject them when they are simply the first pattern that came to mind.
 5. Preserve product facts and existing behavior. Never invent metrics, testimonials, customer names, product capabilities, or real-world details. Mark illustrative placeholders clearly.
 
+
+## Landing page brief
+
+For a conversion-focused page, establish the audience, what brought them to the page, the offer, and the one primary action. List the objections that affect that action and the evidence available to answer them. Put proof near the claim it supports. Add sections only when they clarify the offer or help someone decide. If evidence is missing, narrow the claim or flag the gap.
+
+## Record design decisions
+
+For a new direction or a substantial change, record the primary task, audience, visual direction and rationale, the shared tokens and component choices, and one plausible pattern you rejected with a concrete reason. Use the existing project design document when available. Record a page-specific exception with its scope and reason. Promote it to the shared system only when it should apply across views.
+
+The landing page brief draws on [Elaya AI Design Skills](https://github.com/elayadesign/ai-design-skills). The shared decisions and page exceptions draw on [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill).
+
 ## Build with hierarchy
 
 - Choose one focal point per view. Make importance legible through size, weight, contrast, placement, and whitespace rather than styling everything as equally prominent.

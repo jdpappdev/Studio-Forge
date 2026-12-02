@@ -24,12 +24,20 @@ export const guidance = [
     sources: ["interface-design", "ui-ux-pro-max", "impeccable"],
   },
   {
+    id: "landing-page-brief",
+    title: "Define the landing page offer, action, and proof",
+    domain: "design",
+    tags: ["landing page", "audience", "offer", "primary action", "objections", "proof"],
+    text: "Record who will arrive and what brought them there, what they are being offered, and what they should do next. Use sections to address real objections, and place available proof near the relevant claim. Narrow or qualify claims when the needed evidence is missing.",
+    sources: ["elayadesign-ai-design-skills"],
+  },
+  {
     id: "design-system-memory",
     title: "Keep design decisions consistent across screens",
     domain: "design-system",
-    tags: ["tokens", "memory", "consistency", "spacing", "color", "typography"],
-    text: "Record the design intent, tokens, and recurring component patterns in one project-owned place. Read that source before making new UI decisions. Extend existing tokens instead of introducing competing scales; document a new pattern when it should apply to future screens.",
-    sources: ["interface-design", "impeccable", "taste-skill"],
+    tags: ["tokens", "memory", "consistency", "spacing", "color", "typography", "design decision", "page exception", "shared"],
+    text: "Read the project's existing design document before making a substantial design decision. Record the audience, task, chosen direction and rationale, shared tokens, recurring component choices, and a plausible pattern rejected for a concrete reason. Give each page exception a scope and reason. Extend the shared system only when the choice should apply across views.",
+    sources: ["interface-design", "impeccable", "taste-skill", "ui-ux-pro-max"],
   },
   {
     id: "motion-purpose",

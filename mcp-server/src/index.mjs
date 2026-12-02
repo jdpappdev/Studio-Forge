@@ -76,9 +76,9 @@ server.registerTool(
   async ({ task }) => {
     const workflows = {
       design: [
-        "Identify the audience, product domain, user goal, available content, and constraints.",
+        "Identify the audience, product domain, user goal, available content, and constraints. For a conversion-focused landing page, clarify the offer, primary action, and proof that addresses real objections.",
         "Inspect existing design tokens and behavior; for redesigns, inventory the content and interactions that need to survive.",
-        "Choose a specific visual direction and name familiar defaults to challenge.",
+        "Choose a visual direction and explain which familiar pattern does not fit and why. Record substantial choices in the project design document, including the scope and rationale for any page exception.",
         "Define hierarchy, tokens, composition, content structure, key states, and imagery before implementation; build the key view first when it will set the direction.",
         "Render and review the affected task path at supported desktop and narrow widths when a browser is available. Treat lint or taste scores as signals, not proof.",
       ],
