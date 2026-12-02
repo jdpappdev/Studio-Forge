@@ -1,92 +1,75 @@
 # Studio Forge
 
 [![Catalog checks](https://github.com/jdpappdev/Studio-Forge/actions/workflows/catalog-check.yml/badge.svg)](https://github.com/jdpappdev/Studio-Forge/actions/workflows/catalog-check.yml)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**A focused design toolkit for coding agents.** Studio Forge brings together practical guidance for distinctive web design, product UI, motion, React implementation, and interface review, with a small read-only MCP server for searching that guidance.
+**A frontend design toolkit for Codex and other coding agents.** Use it to plan a design around your product, build accessible interfaces, add purposeful motion, and review the result in the browser.
 
-## What's included
+Studio Forge gives your agent four focused sets of instructions and a searchable design catalog. Bring any one skill into an existing project, or connect the optional local server to look up guidance as you work.
 
-- Four reusable [Agent Skills](.agents/skills/) for frontend design, motion design, React UI engineering, and UI/UX review.
-- A curated guidance catalog at `knowledge/catalog.mjs`.
-- An optional [Model Context Protocol (MCP) server](mcp-server/) that exposes catalog search and workflow prompts.
-- An optional [full-stack project master prompt](templates/full-stack-project-master-prompt.md) for substantial application builds, with risk-first planning, critical-logic contracts, focused verification, a separate review pass, and evidence-based delivery.
+[Quick start](#quick-start) · [What you get](#what-you-get) · [Try a real task](#try-a-real-task) · [Connect the MCP server](#connect-the-mcp-server)
 
-Studio Forge ships four focused skills and an original, searchable guidance catalog. They summarize and adapt selected upstream ideas; the repository does not redistribute upstream skill packs, sample media, component libraries, datasets, automatic hooks, or live-editing scripts. Each skill identifies its inspirations. Check upstream terms before reusing third-party material.
+## What you get
+
+| Skill | Use it to |
+| --- | --- |
+| [Frontend design](.agents/skills/frontend-design/SKILL.md) | Give a site or product a distinct visual direction. Plan hierarchy, layout, and responsive reading order. For landing pages, clarify the offer, primary action, and proof before styling. |
+| [React UI engineering](.agents/skills/react-ui-engineering/SKILL.md) | Implement or refactor React components while preserving behavior, accessibility, and the project's conventions. |
+| [Motion design](.agents/skills/motion-design/SKILL.md) | Give an interaction a reason to move. Define timing, what happens when users interrupt it, and how it behaves with reduced motion. |
+| [UI/UX review](.agents/skills/ui-ux-review/SKILL.md) | Review an existing interface and rank issues by their effect on the user. Check task flow, accessibility, and responsive behavior. |
+
+For a larger application or feature, start with the [full-stack project prompt](templates/full-stack-project-master-prompt.md). It turns a brief into completion criteria, brings risky assumptions forward, and makes room to verify business rules and permissions.
 
 ## Quick start
 
-### Requirements
-
-- [Bun](https://bun.sh/) to run the MCP server.
-- A coding agent that discovers skills from `.agents/skills/` to use the skills.
-
-### Use the skills
-
-Install a single skill into the current project with the [Skills CLI](https://github.com/vercel-labs/skills):
+From the project you want to work on, use the [Skills CLI](https://github.com/vercel-labs/skills) with Node.js 22.20 or later.
 
 ```sh
 npx skills add jdpappdev/Studio-Forge --skill frontend-design -a codex
 ```
 
-Choose `frontend-design`, `motion-design`, `react-ui-engineering`, or `ui-ux-review` after `--skill`. Repeat the command for other skills. Add `-g` if you want the skill available across projects. To use all four directly, open the repository in a compatible coding agent; the skills live in `.agents/skills/`.
+Replace `frontend-design` with `react-ui-engineering`, `motion-design`, or `ui-ux-review` to install a different skill. Add `-g` to use it across projects. The Markdown files are also available directly under [`.agents/skills/`](.agents/skills/).
 
-### Run the MCP server in VS Code
+## Try a real task
 
-1. Open the Studio Forge repository folder in VS Code.
-2. Install the server dependencies once:
+Ask your agent to use the frontend design skill on a page you already own.
 
-   ```powershell
-   cd mcp-server
-   bun install
-   ```
+> Use Studio Forge's frontend design skill to improve our sign-up page. Keep the existing fields, validation, and submission. Identify the main action, show evidence near the claims it supports, and check the finished page at phone and desktop widths. Tell me what you verified.
 
-3. Start the server from VS Code's MCP Servers view. The checked-in `.vscode/mcp.json` uses `bun` on `PATH` and starts the server from `mcp-server/`.
+The existing form gives the agent something concrete to preserve. Ask it to show the design choice it made, the behavior it checked, and any checks it could not run.
 
-The server uses stdio and is read-only. It does not inspect or modify your projects, access the network, run shell commands, bootstrap applications, or install dependencies for you.
+## Connect the MCP server
 
-## MCP tools
+The optional Model Context Protocol (MCP) server gives your agent two ways to consult Studio Forge from a compatible client. It runs locally over standard input and output and reads its bundled catalog and workflow definitions. Your coding agent handles project changes through its own tools and permissions.
 
-| Tool | Purpose |
-|---|---|
-| `search_design_guidance` | Search curated advice by query and optional topic domain. |
-| `get_design_workflow` | Return a short workflow for design, implementation, review, or motion tasks. |
+With [Bun](https://bun.sh/) on your path, clone the repository and install the server dependencies.
 
-The search domains are `design`, `ui-ux`, `design-system`, `motion`, `accessibility`, `responsive-design`, `react`, `review`, and `implementation`.
-
-### Example
-
-Search `redesign forms` in the `ui-ux` domain to get a checklist for preserving existing copy, routes, links, fields, handlers, and state. Ask `get_design_workflow` for the `motion` workflow to get a concise plan covering purpose, timing, interruption, reduced motion, and review.
-
-## Use the full-stack project prompt
-
-For a substantial application build, use the [master prompt](templates/full-stack-project-master-prompt.md) as an implementation frame and replace its brief with the real requirements. It scales the work to the risk: small changes stay lightweight, while consequential logic gets explicit contracts and edge-case checks. The final review can be a self-review; a second model or agent is optional and should be used only when available, authorized, and worth the extra cost. Keep the four focused skills and MCP as targeted design support.
-
-## Repository map
-
-```text
-.agents/skills/       Agent Skills
-templates/            Reusable project prompts
-knowledge/            Structured design guidance catalog
-mcp-server/           Read-only stdio MCP server
-docs/                 Review notes for substantive guidance revisions
-tests/                Catalog integrity checks
-.github/workflows/    Continuous integration
-.vscode/mcp.json      VS Code MCP server configuration
-ARCHITECTURE.md       Data flow and component boundaries
-CONTRIBUTING.md       Contribution workflow
-SECURITY.md           Responsible security reporting guidance
-CODE_OF_CONDUCT.md    Community expectations
-CHANGELOG.md          Release history
+```sh
+git clone https://github.com/jdpappdev/Studio-Forge.git
+cd Studio-Forge/mcp-server
+bun install
 ```
 
-## Contributing
+**VS Code.** Open the `Studio-Forge` folder in VS Code and start `studio-forge` from the MCP Servers view. The repository includes the [workspace configuration](.vscode/mcp.json).
 
-Contributions that improve clarity, usefulness, accessibility, or source attribution are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a change. When drawing on external inspiration, name the relevant projects in the skill or catalog and preserve applicable notices for any material that is actually redistributed.
+**Codex.** Run these commands with the absolute path to your checkout. Use forward slashes in the path on Windows. Open a new Codex session after registering the server.
 
-## Security
+```sh
+codex mcp add studio-forge -- bun "/absolute/path/to/Studio-Forge/mcp-server/src/index.mjs"
+codex mcp get studio-forge
+```
 
-See [SECURITY.md](SECURITY.md) for responsible reporting guidance.
+### What the server returns
 
-## License
+| Tool | Example |
+| --- | --- |
+| `search_design_guidance` | Search for `landing page audience offer primary action objections proof` in the `design` domain for guidance on offers, objections, and proof. |
+| `get_design_workflow` | Ask for `motion` for a checklist covering purpose, timing, interruption, and reduced motion. Other workflows are `design`, `implement`, and `review`. |
 
-The Studio Forge project files are provided under the [MIT License](LICENSE), except where a file or third-party notice states otherwise. The project license does not change the terms of external projects referenced in the skills or catalog.
+Search domains include `design`, `ui-ux`, `design-system`, `motion`, `accessibility`, `responsive-design`, `react`, `review`, and `implementation`. See the [catalog](knowledge/catalog.mjs) for entries and source references, or read the [architecture](ARCHITECTURE.md) for the server's scope and data flow.
+
+## Project notes
+
+- [Changelog](CHANGELOG.md) and [workflow review notes](docs/) record changes and the evidence used to review them.
+- [Contributing](CONTRIBUTING.md) explains how to propose guidance and run the catalog checks. The [Code of Conduct](CODE_OF_CONDUCT.md) sets community expectations.
+- [Security](SECURITY.md) explains how to report a vulnerability privately. Studio Forge is available under the [MIT License](LICENSE). Referenced third-party projects retain their own license terms.
