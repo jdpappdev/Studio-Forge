@@ -35,9 +35,9 @@ export const guidance = [
     id: "design-system-memory",
     title: "Keep design decisions consistent across screens",
     domain: "design-system",
-    tags: ["tokens", "memory", "consistency", "spacing", "color", "typography", "design decision", "page exception", "shared"],
-    text: "Read the project's existing design document before making a substantial design decision. Record the audience, task, chosen direction and rationale, shared tokens, recurring component choices, and a plausible pattern rejected for a concrete reason. Give each page exception a scope and reason. Extend the shared system only when the choice should apply across views.",
-    sources: ["interface-design", "impeccable", "taste-skill", "ui-ux-pro-max"],
+    tags: ["DESIGN.md", "design file", "design tokens", "memory", "consistency", "spacing", "color", "typography", "design decision", "page exception", "shared"],
+    text: "Before substantial UI work, read the project's DESIGN.md or equivalent and verify relevant tokens and patterns in code. For a new visual direction without a guide, record the audience and task, visual rationale, shared tokens, recurring components, key states, and motion rules. Preserve approved design choices across screens. Give each page exception a scope and reason. For small fixes, use the relevant rules with proportionate documentation.",
+    sources: ["google-labs-code/design.md", "interface-design", "impeccable", "taste-skill", "ui-ux-pro-max"],
   },
   {
     id: "motion-purpose",

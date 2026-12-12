@@ -20,6 +20,8 @@ Studio Forge gives your agent four focused sets of instructions and a searchable
 
 For a larger application or feature, start with the [full-stack project prompt](templates/full-stack-project-master-prompt.md). It turns a brief into completion criteria, brings risky assumptions forward, and makes room to verify business rules and permissions.
 
+For substantial interface work, read the project's `DESIGN.md` or existing design guide first. It gives the next person or agent the same visual rules for colors, type, spacing, components, and motion. When a new direction needs a guide, start with the [design file example](.agents/skills/frontend-design/references/design-template.md).
+
 ## Quick start
 
 From the project you want to work on, use the [Skills CLI](https://github.com/vercel-labs/skills) with Node.js 22.20 or later.
@@ -63,7 +65,7 @@ codex mcp get studio-forge
 
 | Tool | Example |
 | --- | --- |
-| `search_design_guidance` | Search for `landing page audience offer primary action objections proof` in the `design` domain for guidance on offers, objections, and proof. |
+| `search_design_guidance` | Ask “How can I keep keyboard focus in a dialog?” or search for `landing page audience offer primary action objections proof` in the `design` domain. |
 | `get_design_workflow` | Ask for `motion` for a checklist covering purpose, timing, interruption, and reduced motion. Other workflows are `design`, `implement`, and `review`. |
 
 Search domains include `design`, `ui-ux`, `design-system`, `motion`, `accessibility`, `responsive-design`, `react`, `review`, and `implementation`. See the [catalog](knowledge/catalog.mjs) for entries and source references, or read the [architecture](ARCHITECTURE.md) for the server's scope and data flow.

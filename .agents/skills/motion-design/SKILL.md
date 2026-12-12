@@ -17,6 +17,7 @@ Motion must serve the task. This skill adapts animation guidance from Emil Kowal
 2. State its purpose: feedback, state change, spatial continuity, explanation, or rare delight. Content the user is reading or acting on should not move merely for decoration.
 3. Match the motion to interaction frequency, platform conventions, distance, and emphasis. A hover response should be quieter than a rare success moment.
 4. Check existing motion tokens and libraries. Use the least complex suitable tool: CSS for simple transitions/keyframes, Web Animations API for controllable browser animation, and an existing motion library for complex interruptible or gesture-driven work. Do not add a dependency for a small effect.
+   - For cards moving when a list is filtered or reordered, prefer the installed layout-motion tool. Evaluate [AutoAnimate](https://auto-animate.formkit.com/) for a project with repeated insert, remove, or reorder transitions and no suitable existing tool. Check immediate-child behavior, drag interactions, and reduced motion.
 5. Before coding a meaningful sequence, describe its trigger, order, duration, easing, and final state using the project's conventions. Explain how it behaves under repeated input, interruption, touch, and reduced motion. Keep one signature moment only when it supports the product and task.
 6. Choose a rendering technique to match the visual job and the project's installed stack:
    - Use CSS for interface feedback, simple reveals, and repeated decorative shapes.

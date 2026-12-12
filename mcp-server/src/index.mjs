@@ -1,7 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import * as z from "zod/v4";
-import { guidance } from "../../knowledge/catalog.mjs";
+import { searchGuidance } from "../../knowledge/search.mjs";
 
 const server = new McpServer({ name: "studio-forge", version: "0.1.0" });
 
@@ -29,27 +29,7 @@ server.registerTool(
     }),
   },
   async ({ query, domain, limit }) => {
-    const terms = query.toLowerCase().split(/[^a-z0-9-]+/).filter(Boolean);
-    const matches = guidance
-      .filter((item) => !domain || item.domain === domain)
-      .map((item) => {
-        const title = item.title.toLowerCase();
-        const text = item.text.toLowerCase();
-        const tags = item.tags.join(" ").toLowerCase();
-        const score = terms.reduce(
-          (total, term) =>
-            total +
-            (title.includes(term) ? 4 : 0) +
-            (tags.includes(term) ? 3 : 0) +
-            (text.includes(term) ? 1 : 0),
-          0,
-        );
-        return { item, score };
-      })
-      .filter(({ score }) => score > 0)
-      .sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title))
-      .slice(0, limit)
-      .map(({ item }) => item);
+    const matches = searchGuidance({ query, domain, limit });
 
     const text = matches.length
       ? matches
@@ -77,13 +57,13 @@ server.registerTool(
     const workflows = {
       design: [
         "Identify the audience, product domain, user goal, available content, and constraints. For a conversion-focused landing page, clarify the offer, primary action, and proof that addresses real objections.",
-        "Inspect existing design tokens and behavior; for redesigns, inventory the content and interactions that need to survive.",
-        "Choose a visual direction and explain which familiar pattern does not fit and why. Record substantial choices in the project design document, including the scope and rationale for any page exception.",
+        "Read the project's DESIGN.md or equivalent, then inspect the implemented tokens and components. For redesigns, inventory the content and interactions that need to survive.",
+        "Choose a visual direction and record substantial choices in the existing design guide. For a new direction without a guide, create a DESIGN.md with shared tokens, component states, motion rules, and rationale. Give page exceptions a scope and reason.",
         "Define hierarchy, tokens, composition, content structure, key states, and imagery before implementation; build the key view first when it will set the direction.",
         "Render and review the affected task path at supported desktop and narrow widths when a browser is available. Treat lint or taste scores as signals, not proof.",
       ],
       implement: [
-        "Inspect the current stack, design system, and component primitives.",
+        "Inspect the current stack, project DESIGN.md or equivalent, and existing component primitives. Use the relevant design tokens and check how they are implemented.",
         "Inventory behavior that must survive, then build semantic, accessible controls that preserve it.",
         "Keep responsive wrapping, focus, error, success, empty, loading, disabled, and reduced-motion states in scope.",
         "Verify the affected interaction paths and narrow layouts in the rendered interface when possible.",

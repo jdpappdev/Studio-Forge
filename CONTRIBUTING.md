@@ -25,7 +25,7 @@ Run the catalog integrity checks from the repository root:
 node --test tests/catalog.test.mjs
 ```
 
-These checks validate the catalog structure and source metadata. They do not exercise the MCP protocol or a rendered interface.
+These checks validate the catalog and search behavior, including plain-English queries, no-match cases, plurals, hyphens, domain filters, and result limits. Use a local MCP client to check stdio behavior.
 
 Install dependencies and start the MCP server from `mcp-server/`:
 

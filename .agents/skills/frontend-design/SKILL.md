@@ -24,7 +24,12 @@ For a conversion-focused page, establish the audience, what brought them to the 
 
 ## Record design decisions
 
-For a new direction or a substantial change, record the primary task, audience, visual direction and rationale, the shared tokens and component choices, and one plausible pattern you rejected with a concrete reason. Use the existing project design document when available. Record a page-specific exception with its scope and reason. Promote it to the shared system only when it should apply across views.
+- Before substantial interface work, read the project's `DESIGN.md` or equivalent design guide and check the relevant tokens and components in code. If the guide and running project disagree, resolve the relevant difference using the approved direction and the task's scope before changing shared rules.
+- For a new visual direction without a project guide, use the [design file example](references/design-template.md) to record the audience, primary task, visual rationale, shared tokens, recurring components, key states, and motion rules. Replace the example values with approved choices and point to their implementation in code. Retain existing guides in their current format.
+- For reference-led work, record observable patterns such as type hierarchy, section rhythm, or interaction timing. Mark screenshot estimates and adapt the patterns to the project's own brand, content, and behavior.
+- Update shared rules when a decision applies across screens. Record a page-specific exception with its scope and reason. For a small fix, read the relevant rules and keep documentation work proportionate.
+
+The example uses the token and rationale structure of the [Google Labs DESIGN.md specification](https://github.com/google-labs-code/design.md). Its optional linter checks the structured fields. Verify contrast, responsive layout, keyboard focus, and reduced motion in the rendered interface.
 
 The landing page brief draws on [Elaya AI Design Skills](https://github.com/elayadesign/ai-design-skills). The shared decisions and page exceptions draw on [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill).
 
