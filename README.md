@@ -20,7 +20,7 @@ Studio Forge gives your agent four focused sets of instructions and a searchable
 
 For a larger application or feature, start with the [full-stack project prompt](templates/full-stack-project-master-prompt.md). It turns a brief into completion criteria, brings risky assumptions forward, and makes room to verify business rules and permissions.
 
-For substantial interface work, read the project's `DESIGN.md` or existing design guide first. It gives the next person or agent the same visual rules for colors, type, spacing, components, and motion. When a new direction needs a guide, start with the [design file example](.agents/skills/frontend-design/references/design-template.md).
+For substantial interface work, read the project's `DESIGN.md` or existing design guide first. It gives the next person or agent the same visual rules for colors, type, spacing, components, and motion. When a new direction needs a guide, start with the [design file example](.agents/skills/frontend-design/references/design-template.md). Use the [design reference index](.agents/skills/frontend-design/references/design-reference-index.md) when exploring that direction.
 
 ## Quick start
 
