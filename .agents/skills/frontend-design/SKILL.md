@@ -9,10 +9,21 @@ This first-party skill also draws on [Hallmark](https://github.com/Nutlope/hallm
 
 Create a design that belongs to this product and its audience. This skill synthesizes ideas from Taste Skill, Anthropic's `frontend-design`, UI UX Pro Max, Impeccable, Interface Design, SuperDesign, and `frontend-design-ultimate`.
 
+## Load landing page references first
+
+For a new landing page or a new landing-page visual direction, open the
+[design reference index](references/design-reference-index.md) from this skill
+folder before drafting the visual direction, DESIGN.md, or page code. Select
+one or two entries that address the brief's main design problems and open
+their linked analyses. Record the observed pattern, source link, and the
+project's own adaptation in DESIGN.md or its existing design guide. Use the
+references alongside any Studio Forge workflow advice. If a reference is
+unavailable, record the gap and proceed with the sources you could inspect.
+
 ## Plan the direction
 
 1. Identify the audience, the task or offer, the content available, the primary action, and the intended deliverable (a component, page, or broader flow). Read the project’s existing components and design conventions. For a redesign, first inventory existing content and behavior: routes, links, fields, handlers, state, and relevant test hooks.
-2. Explore the product’s domain before selecting a visual template. Name its vocabulary, materials, contexts, and one signature visual or interaction that could plausibly belong to this product. When starting a new visual direction, use the [design reference index](references/design-reference-index.md) to choose references that address the project's main design problem.
+2. Explore the product’s domain before selecting a visual template. Name its vocabulary, materials, contexts, and one signature visual or interaction that could plausibly belong to this product.
 3. Write a compact plan: concept, palette, typography roles, content grid, hero composition, section rhythm, imagery, and motion. Sketch an annotated wireframe when choosing page or flow structure, including mobile reading order and important states. Define tokens from the chosen direction rather than copying a preset wholesale. For a substantial page, build and inspect the key view first, then carry its design logic through the remaining sections.
 4. Name the obvious defaults for this type of page. Keep them only when they fit the brief; reject them when they are simply the first pattern that came to mind.
 5. Preserve product facts and existing behavior. Never invent metrics, testimonials, customer names, product capabilities, or real-world details. Mark illustrative placeholders clearly.
