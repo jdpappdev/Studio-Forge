@@ -26,3 +26,5 @@ Review the implementation and rendered experience where available. This skill sy
 - State the observed problem and a practical fix. Separate confirmed issues from questions or items that need browser verification.
 - Keep the report focused: lead with the few fixes that would most improve the experience. Include what you checked and what you could not inspect.
 
+For each confirmed finding, give the triggering action, affected state, observed evidence, and user impact before suggesting a correction. Label unverified concerns separately. When reviewing a change, compare the relevant existing behavior and report only supported regressions. This evidence format adapts the local Agent Workflow Kit's `repository-code-review` approach.
+

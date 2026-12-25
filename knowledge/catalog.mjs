@@ -52,8 +52,8 @@ export const guidance = [
     title: "Keep motion responsive and interruptible",
     domain: "motion",
     tags: ["animation performance", "transform", "opacity", "interrupt", "css", "web animations"],
-    text: "Prefer transform and opacity for simple effects. Keep frequent interactions quick, avoid delaying keyboard-driven actions, and ensure rapid input cannot leave visual and semantic state out of sync. Reserve complex spring or gesture motion for cases that benefit from it.",
-    sources: ["emilkowalski-skills", "vercel-agent-skills", "motionsites-web-builder"],
+    text: "Prefer transform and opacity for simple effects. Keep frequent interactions quick, avoid delaying keyboard-driven actions, and ensure rapid input cannot leave visual and semantic state out of sync. For a sequence, inspect its start, transition, and settled state, including interruption and reduced motion.",
+    sources: ["emilkowalski-skills", "vercel-agent-skills", "motionsites-web-builder", "local-agent-workflow-kit"],
   },
   {
     id: "motion-technique-fit",
@@ -92,8 +92,8 @@ export const guidance = [
     title: "Review a focused target and rank findings",
     domain: "review",
     tags: ["critique", "audit", "polish", "review", "usability", "quality"],
-    text: "Review a focused component or flow against user intent. Check purpose, hierarchy, task flow, accessibility, responsive behavior, and supported performance concerns. Rank concrete findings by user impact, cite source lines or screen states, and separate observed defects from items requiring visual verification.",
-    sources: ["impeccable", "interface-design", "vercel-agent-skills", "nutlope-hallmark"],
+    text: "Review a focused component or flow against user intent. Check purpose, hierarchy, task flow, accessibility, responsive behavior, and supported performance concerns. Rank findings by user impact and record the triggering action, affected state, and source line or screen evidence. Separate observed defects from unverified concerns.",
+    sources: ["impeccable", "interface-design", "vercel-agent-skills", "nutlope-hallmark", "local-agent-workflow-kit"],
   },
   {
     id: "component-primitives",

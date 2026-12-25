@@ -41,3 +41,5 @@ Motion must serve the task. This skill adapts animation guidance from Emil Kowal
 
 When a browser preview is available, inspect the rendered motion at relevant desktop and narrow sizes and with reduced motion enabled. Check timing, easing, properties, interruption, keyboard and touch behavior, and performance. Report which states were actually inspected. Suggest removing motion when that produces a clearer or faster interface.
 
+For a multi-step sequence, use the [motion review sheet](references/motion-review.md). Record the intended beats and inspect the rendered start, transition, and settled state. A timing value in code alone does not establish that the sequence reads clearly.
+

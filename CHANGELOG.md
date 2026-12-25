@@ -4,6 +4,8 @@ Notable changes to Studio Forge are recorded here. This project has not made a t
 
 ## Unreleased
 
+- Added an optional interactive motion review sheet and evidence-based UI finding format adapted from local workflow practices.
+
 - Made the project design file an explicit starting point for design and implementation. Added a token-and-rationale example for new projects and made the workflow searchable in the MCP catalog.
 - Improved MCP search for plain-English questions, common plurals, and hyphenated terms. Added regression cases for relevant ranking and empty results.
 

@@ -17,6 +17,8 @@ Studio Forge gives Codex a practical way to design and build an interface around
 
 For a new design direction, use the [design reference index](.agents/skills/frontend-design/references/design-reference-index.md) and record your own choices for type, color, spacing, components, and motion in a project design guide. The [DESIGN.md example](.agents/skills/frontend-design/references/design-template.md) gives you a starting point. For a larger feature, the [full-stack project prompt](templates/full-stack-project-master-prompt.md) helps define completion checks, verify risky assumptions early, and plan the work in stages.
 
+For complex interface animation, the [motion review sheet](.agents/skills/motion-design/references/motion-review.md) records the intended sequence and observed behavior. UI reviews also separate confirmed findings from questions that need verification.
+
 ## Studio Forge in practice
 
 We used Studio Forge to review Plotline’s task board and its New task dialog. In Chrome, the High priority filter narrowed the board from 27 tasks to 14 with both standard and reduced motion. Keyboard dragging still moved a card to In progress. At a 390 px viewport, the dialog fit the screen and Escape returned focus. [Read the project review](docs/design-file-workflow-review-2026-12-05.md)
